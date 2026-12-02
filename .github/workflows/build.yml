@@ -618,7 +618,18 @@ jobs:
                   item("Settings") { settings() }
                   item("New chat") { web.loadUrl(home) }
                   item("Reload") { web.reload() }
+                  item("Open link from clipboard") { openClip() }
                   d.show()
+              }
+
+              private fun openClip() {
+                  val cm = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                  val t = cm.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()?.trim() ?: ""
+                  if (t.startsWith("https://claude.ai") || t.startsWith("https://claude.com")) {
+                      web.loadUrl(t)
+                  } else {
+                      Toast.makeText(this, "Copy the sign-in link from your email first", Toast.LENGTH_LONG).show()
+                  }
               }
 
               private fun pickTime() {
